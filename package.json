@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "mqtt-websocket",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "MQTT backend server",
   "keywords": [],
   "author": "jobscale <jobscale@users.noreply.github.com>",
