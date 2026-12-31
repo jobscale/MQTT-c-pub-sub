@@ -12,3 +12,4 @@ fly certs add mqtt.jsx.jp
 fly certs list
 fly certs show mqtt.jsx.jp
 fly certs check mqtt.jsx.jp
+fly ips allocate-v4 -a mqtt

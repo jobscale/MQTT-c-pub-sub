@@ -10,8 +10,6 @@ WORKDIR /etc/mosquitto/certs
 USER root
 RUN chown mosquitto:staff .
 USER mosquitto
-COPY --chown=mosquitto:staff ssl-keygen-ca-server.sh .
-RUN ./ssl-keygen-ca-server.sh
 
 WORKDIR /home/node
 USER node

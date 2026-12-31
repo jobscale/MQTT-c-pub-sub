@@ -1,17 +1,15 @@
-# fly.toml app configuration file generated for jsxjp-blue-frog-7046 on 2026-04-03T12:38:29+09:00
-#
-# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
-#
-
 app = 'mqtt'
 primary_region = 'nrt'
 
 [build]
   image = 'ghcr.io/jobscale/mqtt-c-pub-sub:main'
 
+# 1. HTTP / WebSocket 用サービス (ポート 80 / 443 -> 内部 3000)
 [[services]]
   protocol = 'tcp'
   internal_port = 3000
+  auto_start_machines = true
+  min_machines_running = 1
 
   [[services.ports]]
     port = 80
@@ -22,17 +20,23 @@ primary_region = 'nrt'
     port = 443
     handlers = ['tls', 'http']
 
+# 2. MQTT 用サービス (ポート 1883 / 8883 -> 内部 1883)
+[[services]]
+  protocol = 'tcp'
+  internal_port = 1883
+  auto_start_machines = true
+  min_machines_running = 1
+
+  # 平文 MQTT (mqtt://)
   [[services.ports]]
     port = 1883
-    handlers = ['mqtt']
+    handlers = []
 
+  # TLS 暗号化 MQTT (mqtts://) ※Fly.io側でTLS終端して内部1883へ転送
   [[services.ports]]
     port = 8883
-    handlers = ['tls', 'mqtt']
+    handlers = ['tls']
 
 [[vm]]
   size = 'shared-cpu-1x'
   memory = '256mb'
-
-[deploy]
-  min_machines_running = 0
