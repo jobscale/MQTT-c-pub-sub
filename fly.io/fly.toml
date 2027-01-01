@@ -37,6 +37,17 @@ primary_region = 'nrt'
     port = 8883
     handlers = ['tls']
 
+# 3. SSH 用 (ポート 2202 -> 内部 22)
+[[services]]
+  protocol = 'tcp'
+  internal_port = 22
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 2202
+    handlers = []
+
 [[vm]]
   size = 'shared-cpu-1x'
-  memory = '256mb'
+  memory = '512mb'

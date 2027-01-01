@@ -7,7 +7,7 @@ import { llm } from './app/llm.js';
 const PORT = Number.parseInt(process.env.PORT || 3000, 10);
 const ENV = process.env.ENV || 'k8s';
 const broker = {
-  k8s: 'mqtt://n100.jsx.jp:1883',
+  k8s: 'mqtt://a.jsx.jp:1883',
   local: 'mqtt://a.jsx.jp:1883',
 }[ENV];
 
