@@ -1,4 +1,4 @@
-fly apps create mqtt
+fly apps create mqtt-with-d
 fly deploy
 fly scale show
 fly scale count 1
@@ -12,4 +12,4 @@ fly certs add mqtt.jsx.jp
 fly certs list
 fly certs show mqtt.jsx.jp
 fly certs check mqtt.jsx.jp
-fly ips allocate-v4 -a mqtt
+fly ips allocate-v4 -a mqtt-with-d
