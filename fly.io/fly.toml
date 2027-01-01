@@ -37,7 +37,7 @@ primary_region = 'nrt'
     port = 8883
     handlers = ['tls']
 
-# 3. SSH 用 (ポート 2202 -> 内部 22)
+# 3. SSH 用 (ポート 123 -> 内部 22)
 [[services]]
   protocol = 'tcp'
   internal_port = 22

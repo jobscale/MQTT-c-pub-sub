@@ -1,7 +1,7 @@
 FROM node:lts-trixie
 USER root
 ENV DEBIAN_FRONTEND=noninteractive
-RUN apt-get update && apt-get install -y --no-install-recommends sudo netcat-openbsd \
+RUN apt-get update && apt-get install -y --no-install-recommends sudo netcat-openbsd iproute2 \
  mosquitto mosquitto-clients openssh-server \
  && apt-get clean && rm -fr /var/lib/apt/lists/*
 RUN usermod -aG sudo node && echo '%sudo ALL=(ALL:ALL) NOPASSWD:ALL' > /etc/sudoers.d/40-users

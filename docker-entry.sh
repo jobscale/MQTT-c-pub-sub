@@ -4,7 +4,7 @@ set -euo pipefail
 checkStatus() {
   local attempts=5
   while [[ "$attempts" -gt 0 ]]; do
-    sleep 1
+    sleep 0.5
     echo -n " check ${attempts} ... "
     if nc -vz -w 1 127.0.0.1 1883 >/dev/null 2>&1 && \
        nc -vz -w 1 127.0.0.1 12470 >/dev/null 2>&1 && \
