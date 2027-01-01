@@ -50,7 +50,6 @@ class Ingress {
     }
     const contentType = mime.getType(file.path) || 'application/octet-stream';
     const contentLength = file.stat.size;
-    const stream = fs.createReadStream(file.path);
     res.writeHead(200, {
       'Content-Type': contentType,
       'Content-Length': contentLength,
@@ -59,6 +58,7 @@ class Ingress {
       res.end();
       return true;
     }
+    const stream = fs.createReadStream(file.path);
     stream.pipe(res);
     return true;
   }
