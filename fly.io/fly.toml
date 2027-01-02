@@ -1,5 +1,6 @@
 app = 'mqtt-with-d'
 primary_region = 'nrt'
+swap_size_mb = 128
 
 [build]
   image = 'ghcr.io/jobscale/mqtt-c-pub-sub:main'
@@ -51,4 +52,3 @@ primary_region = 'nrt'
 [[vm]]
   size = 'shared-cpu-1x'
   memory = '256mb'
-  swap_size_mb = 256
